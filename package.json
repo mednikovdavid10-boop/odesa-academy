@@ -1,17 +1,17 @@
 {
-  "name": "supa-next-starter",
-  "description": "A production ready Next.js/Supabase starter. ",
+  "name": "odesa-academy",
+  "description": "ODESA — интерактивная академия одесского русского языка",
   "version": "1.0.0",
   "private": true,
-  "author": "Michael Troya <hi@michaeltroya.ca> (@michaeltroya)",
+  "author": "",
   "license": "MIT",
   "keywords": [
-    "nextjs",
-    "starter",
-    "supabase",
-    "tailwindcss",
-    "shadcn",
-    "typescript"
+    "odessa",
+    "russian",
+    "yiddish",
+    "linguistics",
+    "edtech",
+    "nextjs"
   ],
   "scripts": {
     "dev": "next dev",
@@ -29,25 +29,20 @@
     "analyze": "next analyze"
   },
   "dependencies": {
-    "@radix-ui/react-checkbox": "^1.4.1",
-    "@radix-ui/react-dropdown-menu": "^2.2.1",
-    "@radix-ui/react-label": "^2.1.17",
+    "@anthropic-ai/sdk": "^1.21.0",
     "@radix-ui/react-slot": "^1.5.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.119.0",
-    "@tanstack/react-query": "^5.107.1",
-    "@tanstack/react-query-devtools": "^5.107.1",
-    "@vercel/analytics": "^2.0.1",
-    "axios": "^1.21.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.70.0",
     "next": "^16.4.5",
-    "next-themes": "^0.4.6",
     "nextjs-toploader": "^3.9.17",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "tailwind-merge": "^3.7.0"
+    "server-only": "^0.0.1",
+    "tailwind-merge": "^3.7.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
@@ -65,7 +60,6 @@
     "husky": "^9.1.7",
     "jsdom": "^31.0.0",
     "lint-staged": "^17.6.0",
-    "msw": "^3.0.4",
     "postcss": "8.5.32",
     "prettier": "^3.9.10",
     "prettier-plugin-tailwindcss": "^0.8.1",
@@ -75,14 +69,9 @@
     "vite": "^8.3.6",
     "vitest": "^5.1.0"
   },
-  "msw": {
-    "workerDirectory": [
-      "public"
-    ]
-  },
   "packageManager": "pnpm@12.18.0+sha512.9d7882d5dc82147ecfc4e062aa34834e0ad0296710a1837a1115ae012127d36b7109e321ac1598a1dd0a65597681b1e99917e12ed0d749eae91187943363beb3",
   "engines": {
-    "node": ">=26.13.0",
+    "node": ">=22.0.0",
     "pnpm": ">=12.18.0 <13"
   }
 }
