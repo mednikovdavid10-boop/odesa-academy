@@ -1,49 +1,50 @@
-import type { Metadata } from 'next'
-import { Geist } from 'next/font/google'
-import { ThemeProvider } from 'next-themes'
+import type { Metadata, Viewport } from 'next'
+import { Cormorant_Garamond, Manrope } from 'next/font/google'
 import NextTopLoader from 'nextjs-toploader'
-import { Analytics } from '@vercel/analytics/react'
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+import { AppShell } from '@/components/layout/app-shell'
 import './globals.css'
-import ReactQueryProvider from '@/providers/ReactQueryProvider'
 
-const defaultUrl = process.env.VERCEL_URL
-  ? `https://${process.env.VERCEL_URL}`
-  : 'http://localhost:3000'
-
-export const metadata: Metadata = {
-  metadataBase: new URL(defaultUrl),
-  title: 'Next.js and Supabase Starter Kit',
-  description: 'The fastest way to build apps with Next.js and Supabase',
-}
-
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const cormorant = Cormorant_Garamond({
+  variable: '--font-cormorant',
+  subsets: ['latin', 'cyrillic'],
+  weight: ['500', '600', '700'],
+  style: ['normal', 'italic'],
   display: 'swap',
-  subsets: ['latin'],
 })
 
-type RootLayoutProps = {
-  children: React.ReactNode
+const manrope = Manrope({
+  variable: '--font-manrope',
+  subsets: ['latin', 'cyrillic'],
+  display: 'swap',
+})
+
+export const metadata: Metadata = {
+  title: {
+    default: 'ODESA — Академия одесского русского языка',
+    template: '%s · ODESA',
+  },
+  description:
+    'Интерактивная академия исторического одесского русского: грамматика, синтаксические кальки, идишизмы, словарь, тренажёр и разбор языка Бабеля.',
+  applicationName: 'ODESA',
 }
 
-export default function RootLayout({ children }: RootLayoutProps) {
+export const viewport: Viewport = {
+  themeColor: '#F5F1E8',
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+}
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${geistSans.className} antialiased`}>
-        <NextTopLoader showSpinner={false} height={2} color="#2acf80" />
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <ReactQueryProvider>
-            {children}
-            <Analytics />
-            <ReactQueryDevtools initialIsOpen={false} />
-          </ReactQueryProvider>
-        </ThemeProvider>
+    <html lang="ru" className={`${cormorant.variable} ${manrope.variable}`}>
+      <body className="antialiased">
+        <NextTopLoader showSpinner={false} height={2} color="#A54B3D" />
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   )
